@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./index.js" defer></script>
+  </head>
+  <body>
+    <h1>Welcome to your doom</h1>
+
+    <div>
+      <!-- Task Name  -->
+      <input type="text" id="taskName" placeholder="task name..." />
+
+      <!-- Categories  -->
+      <select id="category">
+        <option disabled selected>Categories</option>
+        <option value="School">School</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+      </select>
+
+      <!-- Deadline  -->
+      <input id= "deadline" type="date" name="" id="" />
+
+      <!-- Status  -->
+      <select id="taskStatus">
+        <option disabled selected>Status</option>
+        <option value="Not Started">Not Started</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <!-- Add Task Button  -->
+      <button id="addTaskButton">Add Task</button>
+
+      <h2>Current Task List:</h2>
+      <ul id="taskList"></ul>
+    </div>
+  </body>
+</html>
