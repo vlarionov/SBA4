@@ -52,17 +52,36 @@
     <div>
       <h2>Filter tasks</h2>
 
-      <!-- Filter Status  -->
+      <!-- Category Filter -->
+      <select id="taskCategoryFilter">
+        <option disabled selected>Categories</option>
+        <option value="School">School</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+      </select>
+
+      <!-- Filter Tasks by Category Button  -->
+      <button id="filterTasksCategoryButton">Filter Tasks by Category</button>
+
+      <br>
+
+      <!-- Status Filter -->
       <select id="taskStatusFilter">
         <option disabled selected>Status</option>
         <option value="Not Started">Not Started</option>
         <option value="Pending">Pending</option>
         <option value="In Progress">In Progress</option>
         <option value="Completed">Completed</option>
+        <option value="Overdue">Overdue</option>
       </select>
 
-      <!-- Filter Tasks Button  -->
-      <button id="filterTasksButton">Filter Tasks</button>
+      <!-- Filter Tasks by Status Button  -->
+      <button id="filterTasksStatusButton">Filter Tasks by Status</button>
+
+      <br>
+
+      <!-- Clear filter button -->
+      <button id="clearFilterButton">Clear Filter</button>
     </div>
 
     <div>

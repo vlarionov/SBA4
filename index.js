@@ -10,8 +10,11 @@ let taskList = document.getElementById("taskList");
 
 // variables for filter
 let filteredTaskList = document.getElementById("filteredTaskList");
+let taskCategoryFilter = document.getElementById("taskCategoryFilter");
 let taskStatusFilter = document.getElementById("taskStatusFilter");
-let filterTasksButton = document.getElementById("filterTasksButton");
+let filterTasksCategoryButton = document.getElementById("filterTasksCategoryButton");
+let filterTasksStatusButton = document.getElementById("filterTasksStatusButton");
+let clearFilterButton = document.getElementById("clearFilterButton");
 
 // master task list
 const masterTaskList = [];
@@ -68,7 +71,9 @@ addTaskButton.addEventListener("click", function () {
         return;
     }
 
-    let listItem = document.createElement("li");
+    // let listItem = document.createElement("li");
+    //let listItem = {};
+    let listItem = document.createElement("div");
 
     // start adding attributes to listItem
     listItem.itemName = taskText;
@@ -242,3 +247,63 @@ function displayListFunc (displayTaskList) {
     }
 }
 
+// filtering functions 
+filterTasksCategoryButton.addEventListener("click", function () {
+
+    let taskFilterCategory = taskCategoryFilter.value;
+    // console.log(taskFilterCategory)
+    if (taskFilterCategory =="Categories") {
+        alert("Enter a category filter");
+        return;
+    }
+
+    // clear filtered array
+
+    // displayTaskList = [];
+    displayTaskList.length = 0;
+
+    // populate filtered array
+    for (let item of masterTaskList) {
+        // console.log(item.itemCategory);
+        // console.log(`item = ${item}`)
+        if ( item.itemCategory == taskFilterCategory) {
+            displayTaskList.push(item);
+        }
+    }
+
+    // append array to table
+    displayListFunc(displayTaskList);
+}) ; 
+
+filterTasksStatusButton.addEventListener("click", function () {
+
+    let taskFilterStatus = taskStatusFilter.value;
+    // console.log(taskFilterCategory)
+    if (taskFilterStatus =="Status") {
+        alert("Enter a status filter");
+        return;
+    }
+
+    // clear filtered array
+
+    // displayTaskList = [];
+    displayTaskList.length = 0;
+
+    // populate filtered array
+    for (let item of masterTaskList) {
+        // console.log(item.itemCategory);
+        // console.log(`item = ${item}`)
+        if ( item.itemStatus == taskFilterStatus) {
+            displayTaskList.push(item);
+        }
+    }
+
+    // append array to table
+    displayListFunc(displayTaskList);
+}) ; 
+
+// clear filter
+
+clearFilterButton.addEventListener("click", function () { 
+    displayListFunc (masterTaskList);
+});
