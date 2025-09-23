@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <script src="./index.js" defer></script>
+    <!-- Styling for table -->
+    <style>
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+    </style>
   </head>
   <body>
     <h1>Welcome to your doom</h1>
@@ -22,7 +31,7 @@
       </select>
 
       <!-- Deadline  -->
-      <input id= "deadline" type="date" name="" id="" />
+      <input id="deadline" type="date" name="" id="" />
 
       <!-- Status  -->
       <select id="taskStatus">
@@ -38,6 +47,54 @@
 
       <h2>Current Task List:</h2>
       <ul id="taskList"></ul>
+    </div>
+
+    <div>
+      <h2>Filter tasks</h2>
+
+      <!-- Category Filter -->
+      <select id="taskCategoryFilter">
+        <option disabled selected>Categories</option>
+        <option value="School">School</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+      </select>
+
+      <!-- Filter Tasks by Category Button  -->
+      <button id="filterTasksCategoryButton">Filter Tasks by Category</button>
+
+      <br>
+
+      <!-- Status Filter -->
+      <select id="taskStatusFilter">
+        <option disabled selected>Status</option>
+        <option value="Not Started">Not Started</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+        <option value="Overdue">Overdue</option>
+      </select>
+
+      <!-- Filter Tasks by Status Button  -->
+      <button id="filterTasksStatusButton">Filter Tasks by Status</button>
+
+      <br>
+
+      <!-- Clear filter button -->
+      <button id="clearFilterButton">Clear Filter</button>
+    </div>
+
+    <div>
+      <h2>Display task list function:</h2>
+      <!-- <ul id="filteredTaskList"></ul> -->
+      <table style="width:75%" id="filteredTaskList">
+        <tr>
+          <th>Task Name</th>
+          <th>Category</th>
+          <th>Deadline</th>
+          <th>Status</th>
+        </tr>
+      </table>
     </div>
   </body>
 </html>
