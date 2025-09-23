@@ -8,8 +8,33 @@ let addTaskButton = document.getElementById("addTaskButton");
 
 let taskList = document.getElementById("taskList");
 
-// task list array
+// variables for filter
+let filteredTaskList = document.getElementById("filteredTaskList");
+let taskStatusFilter = document.getElementById("taskStatusFilter");
+let filterTasksButton = document.getElementById("filterTasksButton");
+
+// master task list
 const masterTaskList = [];
+
+// filtered task list array
+const displayTaskList = [];
+
+// date variables
+var today = new Date();
+var dd = String(today.getDate()).padStart(2, '0');
+var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+var yyyy = today.getFullYear();
+
+today = yyyy + '-' + mm + '-' + dd  ;
+
+// check if date has passed function
+var dateInPast = function(firstDate, secondDate) {
+  if (firstDate < secondDate ) {
+    return true;
+  }
+
+  return false;
+};
 
 // add task button functionality
 addTaskButton.addEventListener("click", function () {
@@ -50,17 +75,20 @@ addTaskButton.addEventListener("click", function () {
     listItem.itemCategory = taskCategory;
     listItem.itemDeadline = taskDeadline;
     listItem.itemStatus = taskState;
-    console.log(listItem.itemCategory);
+    // console.log(listItem.itemCategory);
 
+    // can skip this part entirely
     listItem.innerText = `Task name: ${listItem.itemName}
     Task category: ${listItem.itemCategory}
     Task deadline (YYYY-MM-DD): ${listItem.itemDeadline}
     Task Status: ${listItem.itemStatus}
     \n`;
 
-    taskList.appendChild(listItem);
+    // don't need this
+    // taskList.appendChild(listItem);
 
     // create a delete button
+    // don't need this
     let newDeleteButtonId = 'deleteButton_' + taskText;
     let newDeleteButton = document.createElement("BUTTON");
     newDeleteButton.textContent = "Delete Item";
@@ -78,13 +106,26 @@ addTaskButton.addEventListener("click", function () {
 
     // create an update menu
 
-    const selectCategory = category.cloneNode(true);
+    // const selectCategory = category.cloneNode(true);
+    const selectCategory = taskStatus.cloneNode(true);
     
     // add event listener here?
     selectCategory.addEventListener("click", function (event) {
         // console.dir(event);
         // console.log(`event.value = ${event.target.value}`)
+        // this updates the value but does not change the inner text!!
+        // need to refactor code to display differently
         listItem.itemCategory = event.target.value;
+        console.log(listItem.itemCategory);
+        console.log(listItem.innerText);
+        
+        // this does not work
+        // update inner text for display
+        // listItem.innerText = `Task name: ${listItem.itemName}
+        // Task category: ${listItem.itemCategory}
+        // Task deadline (YYYY-MM-DD): ${listItem.itemDeadline}
+        // Task Status: ${listItem.itemStatus}
+        // \n`;
 
     } );
 
@@ -94,7 +135,110 @@ addTaskButton.addEventListener("click", function () {
     masterTaskList.push(listItem);
     // console.dir(listItem);
     // console.log(masterTaskList);
+    taskList.appendChild(listItem);
 
+    // call display function
+    displayListFunc (masterTaskList)
 
 
 });
+
+// Display task function 
+
+// what I need to do is create an array filled with items that fit the filter
+// and then appaend the array elements as children to the ul object??
+//   actually forget the above part, dont append children to the ul object,
+//   just print directly from the array
+
+// just have the code run here
+// let rowItem = document.createElement("tr");
+// let rowElement = document.createElement("td");
+// rowElement.innerText = "TEST";
+// rowItem.appendChild(rowElement);
+
+// rowElement = document.createElement("td");
+// rowElement.innerText = "TEST2";
+// rowItem.appendChild(rowElement);
+
+// rowElement = document.createElement("td");
+// rowElement.innerText = "TEST3";
+// rowItem.appendChild(rowElement);
+
+// rowElement = document.createElement("td");
+// rowElement.innerText = "TEST4";
+// rowItem.appendChild(rowElement);
+
+// filteredTaskList.appendChild(rowItem);
+
+// getting attributes from object
+function createRow (listItem, rowItem) {
+    let rowElement = document.createElement("td");
+    rowElement.innerText = listItem.itemName;
+    rowItem.appendChild(rowElement);
+
+    rowElement = document.createElement("td");
+    rowElement.innerText = listItem.itemCategory;
+    rowItem.appendChild(rowElement);
+
+    rowElement = document.createElement("td");
+    rowElement.innerText = listItem.itemDeadline;
+    rowItem.appendChild(rowElement);
+
+    rowElement = document.createElement("td");
+    rowElement.innerText = listItem.itemStatus;
+    //--------------------------------------
+    // const selectCategory = category.cloneNode(true);
+    const selectCategory = taskStatus.cloneNode(true);
+    
+    // add event listener here?
+    selectCategory.addEventListener("click", function (event) {
+        // console.dir(event);
+        // console.log(`event.value = ${event.target.value}`)
+        // this updates the value but does not change the inner text!!
+        // need to refactor code to display differently
+        // listItem.itemCategory = event.target.value;
+        // console.log(listItem.itemCategory);
+        // console.log(listItem.innerText);
+        
+        if (event.target.value != "Status") {
+            listItem.itemStatus = event.target.value;
+            // call display function
+            displayListFunc (masterTaskList);
+        }
+
+    } );
+    //--------------------------------------
+    rowElement.appendChild(selectCategory);
+
+
+    rowItem.appendChild(rowElement);
+}
+
+// display function 
+function displayListFunc (displayTaskList) {
+    // clear table 
+    while (filteredTaskList.childNodes.length > 2) {
+        filteredTaskList.removeChild(filteredTaskList.lastChild);
+        }
+
+    // populate table
+    for (let item of displayTaskList) {
+        // add item to table
+        let rowItem = document.createElement("tr");
+
+        // console.log(item.itemDeadline)
+        // console.log(today)
+        // update status of item if overdue
+        if (dateInPast( item.itemDeadline , today) == true) {
+            // console.log('date has passed')
+            // console.log(item.itemDeadline)
+            // console.log(today)
+            item.itemStatus = "Overdue";
+        }
+
+        createRow (item, rowItem)
+
+        filteredTaskList.appendChild(rowItem);
+    }
+}
+
