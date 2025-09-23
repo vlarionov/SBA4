@@ -6,8 +6,6 @@ let taskStatus = document.getElementById("taskStatus");
 
 let addTaskButton = document.getElementById("addTaskButton");
 
-let taskList = document.getElementById("taskList");
-
 // variables for filter
 let filteredTaskList = document.getElementById("filteredTaskList");
 let taskCategoryFilter = document.getElementById("taskCategoryFilter");
@@ -46,10 +44,6 @@ addTaskButton.addEventListener("click", function () {
     let taskDeadline = deadline.value;
     let taskState = taskStatus.value;
 
-    // see what these variables are
-    console.log(taskCategory);
-    console.log(taskDeadline);
-    console.log(taskState);
 
     if (taskText ==="") {
         alert("Enter a task name");
@@ -80,67 +74,20 @@ addTaskButton.addEventListener("click", function () {
     listItem.itemCategory = taskCategory;
     listItem.itemDeadline = taskDeadline;
     listItem.itemStatus = taskState;
-    // console.log(listItem.itemCategory);
-
-    // can skip this part entirely
-    listItem.innerText = `Task name: ${listItem.itemName}
-    Task category: ${listItem.itemCategory}
-    Task deadline (YYYY-MM-DD): ${listItem.itemDeadline}
-    Task Status: ${listItem.itemStatus}
-    \n`;
-
-    // don't need this
-    // taskList.appendChild(listItem);
-
-    // create a delete button
-    // don't need this
-    let newDeleteButtonId = 'deleteButton_' + taskText;
-    let newDeleteButton = document.createElement("BUTTON");
-    newDeleteButton.textContent = "Delete Item";
-    newDeleteButton.setAttribute("id", newDeleteButtonId);
-
-    // add event listener here?
-    newDeleteButton.addEventListener("click", function () {
-        // let deletionElement = document.getElementById("newDeleteButtonId");
-        taskList.removeChild(listItem);
-
-    } );
-
-    // append delete button to list item
-    listItem.appendChild(newDeleteButton);
-
-    // create an update menu
-
-    // const selectCategory = category.cloneNode(true);
+   
     const selectCategory = taskStatus.cloneNode(true);
     
     // add event listener here?
     selectCategory.addEventListener("click", function (event) {
-        // console.dir(event);
-        // console.log(`event.value = ${event.target.value}`)
-        // this updates the value but does not change the inner text!!
-        // need to refactor code to display differently
+   
         listItem.itemCategory = event.target.value;
-        console.log(listItem.itemCategory);
-        console.log(listItem.innerText);
-        
-        // this does not work
-        // update inner text for display
-        // listItem.innerText = `Task name: ${listItem.itemName}
-        // Task category: ${listItem.itemCategory}
-        // Task deadline (YYYY-MM-DD): ${listItem.itemDeadline}
-        // Task Status: ${listItem.itemStatus}
-        // \n`;
-
+      
     } );
 
     listItem.appendChild(selectCategory);
 
     // add task to array list
     masterTaskList.push(listItem);
-    // console.dir(listItem);
-    // console.log(masterTaskList);
-    taskList.appendChild(listItem);
 
     // call display function
     displayListFunc (masterTaskList)
@@ -148,32 +95,6 @@ addTaskButton.addEventListener("click", function () {
 
 });
 
-// Display task function 
-
-// what I need to do is create an array filled with items that fit the filter
-// and then appaend the array elements as children to the ul object??
-//   actually forget the above part, dont append children to the ul object,
-//   just print directly from the array
-
-// just have the code run here
-// let rowItem = document.createElement("tr");
-// let rowElement = document.createElement("td");
-// rowElement.innerText = "TEST";
-// rowItem.appendChild(rowElement);
-
-// rowElement = document.createElement("td");
-// rowElement.innerText = "TEST2";
-// rowItem.appendChild(rowElement);
-
-// rowElement = document.createElement("td");
-// rowElement.innerText = "TEST3";
-// rowItem.appendChild(rowElement);
-
-// rowElement = document.createElement("td");
-// rowElement.innerText = "TEST4";
-// rowItem.appendChild(rowElement);
-
-// filteredTaskList.appendChild(rowItem);
 
 // getting attributes from object
 function createRow (listItem, rowItem) {
@@ -198,12 +119,6 @@ function createRow (listItem, rowItem) {
     // add event listener here?
     selectCategory.addEventListener("click", function (event) {
         // console.dir(event);
-        // console.log(`event.value = ${event.target.value}`)
-        // this updates the value but does not change the inner text!!
-        // need to refactor code to display differently
-        // listItem.itemCategory = event.target.value;
-        // console.log(listItem.itemCategory);
-        // console.log(listItem.innerText);
         
         if (event.target.value != "Status") {
             listItem.itemStatus = event.target.value;
@@ -231,13 +146,9 @@ function displayListFunc (displayTaskList) {
         // add item to table
         let rowItem = document.createElement("tr");
 
-        // console.log(item.itemDeadline)
-        // console.log(today)
         // update status of item if overdue
         if (dateInPast( item.itemDeadline , today) == true) {
-            // console.log('date has passed')
-            // console.log(item.itemDeadline)
-            // console.log(today)
+
             item.itemStatus = "Overdue";
         }
 
@@ -264,8 +175,7 @@ filterTasksCategoryButton.addEventListener("click", function () {
 
     // populate filtered array
     for (let item of masterTaskList) {
-        // console.log(item.itemCategory);
-        // console.log(`item = ${item}`)
+       
         if ( item.itemCategory == taskFilterCategory) {
             displayTaskList.push(item);
         }
@@ -291,8 +201,7 @@ filterTasksStatusButton.addEventListener("click", function () {
 
     // populate filtered array
     for (let item of masterTaskList) {
-        // console.log(item.itemCategory);
-        // console.log(`item = ${item}`)
+        
         if ( item.itemStatus == taskFilterStatus) {
             displayTaskList.push(item);
         }
